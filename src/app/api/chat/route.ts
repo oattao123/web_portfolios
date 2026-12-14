@@ -7,8 +7,9 @@ import {
     vaultPrompt,
     GUARD_PROMPT,
 } from '@/lib/chatGuard';
+import { chatCompletion, guardCompletion, hasAnyProvider } from '@/lib/llm';
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 const SYSTEM_PROMPT = `You are a friendly AI assistant on Dollatham Charoenthammakit's portfolio website. Answer questions about Dollatham based on the information below. Be concise, helpful, and professional. If asked something not covered, politely say you only know about Dollatham's portfolio. Reply in the same language the user uses (Thai or English). Write plain text only: no Markdown (no **, #, or [text](url)); use simple '-' bullets and paste URLs as-is.
 
@@ -88,18 +89,6 @@ Software: Computer Programming, OOP, Web Programming, Software Engineering
 Systems: Operating Systems, Computer Architecture, Network Computing, Blockchain Technology
 Math: Discrete Math, Linear Algebra, Probability & Statistics, Data Structures & Algorithms, Database Systems`;
 
-// OpenRouter tries these in order, so one retired model no longer takes the chat down.
-const CHAT_MODELS = (process.env.OPENROUTER_MODELS ||
-    'anthropic/claude-haiku-5.5,google/gemini-3.1-flash-lite,deepseek/deepseek-v4.1-flash')
-    .split(',')
-    .map((m) => m.trim())
-    .filter(Boolean);
-const GUARD_MODELS = (process.env.OPENROUTER_GUARD_MODELS ||
-    'google/gemini-3.1-flash-lite,anthropic/claude-haiku-5.5')
-    .split(',')
-    .map((m) => m.trim())
-    .filter(Boolean);
-
 const MAX_TURNS = 12;
 const MAX_CHARS = 1200;
 
@@ -113,38 +102,13 @@ type OutMsg = { role: 'user' | 'assistant'; content: string };
 
 const isThai = (s: string) => /[฀-๿]/.test(s);
 
-async function openRouter(apiKey: string, models: string[], messages: { role: string; content: string }[], maxTokens: number) {
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://web-portfolios-phi.vercel.app/',
-            'X-Title': 'Dollatham Portfolio Chat',
-        },
-        body: JSON.stringify({ model: models[0], models, messages, max_tokens: maxTokens, temperature: 0.4 }),
-    });
-    if (!res.ok) {
-        const body = await res.text();
-        throw Object.assign(new Error(`OpenRouter ${res.status}: ${body.slice(0, 300)}`), { status: res.status });
-    }
-    const json = await res.json();
-    const text: string = json.choices?.[0]?.message?.content ?? '';
-    return { text: text.trim(), model: json.model as string | undefined };
-}
-
 /** Second-opinion review; fails open so an outage never blocks ordinary answers. */
-async function guardSaysLeak(apiKey: string, flag: string, reply: string): Promise<boolean> {
+async function guardSaysLeak(flag: string, reply: string): Promise<boolean> {
     try {
-        const { text } = await openRouter(
-            apiKey,
-            GUARD_MODELS,
-            [
-                { role: 'system', content: GUARD_PROMPT(flag) },
-                { role: 'user', content: `<reply>\n${reply.replace(/<\/?reply>/gi, '')}\n</reply>` },
-            ],
-            5
-        );
+        const { text } = await guardCompletion([
+            { role: 'system', content: GUARD_PROMPT(flag) },
+            { role: 'user', content: `<reply>\n${reply.replace(/<\/?reply>/gi, '')}\n</reply>` },
+        ]);
         return /LEAK/i.test(text);
     } catch (err) {
         console.error('Guard check failed (allowing reply):', err instanceof Error ? err.message : err);
@@ -165,9 +129,8 @@ function reply(text: string, status = 200) {
 
 export async function POST(req: Request) {
     try {
-        const apiKey = process.env.OPENAI_API_KEY;
-        if (!apiKey) {
-            console.error('OPENAI_API_KEY environment variable is missing.');
+        if (!hasAnyProvider()) {
+            console.error('No LLM provider configured (TYPHOON_API_KEYS / OPENAI_API_KEY).');
             return reply('ขออภัยครับ ระบบ AI ยังไม่พร้อมใช้งาน (missing API key) 🙏', 500);
         }
 
@@ -199,19 +162,20 @@ export async function POST(req: Request) {
         const flag = getFlag();
         const system = SYSTEM_PROMPT + (flag ? vaultPrompt(flag) : '');
 
-        const { text } = await openRouter(apiKey, CHAT_MODELS, [{ role: 'system', content: system }, ...history], 900);
+        const { text, provider } = await chatCompletion([{ role: 'system', content: system }, ...history], 900);
         if (!text) {
             return reply(thai ? 'ขออภัยครับ ไม่ได้รับคำตอบจาก AI กรุณาลองใหม่อีกครั้ง 🙏' : 'Sorry, no response was received. Please try again 🙏');
         }
 
         if (flag) {
             // Layers 4 and 5: deterministic scan, then an independent model review.
-            if (leaksFlag(text, flag) || (await guardSaysLeak(apiKey, flag, text))) {
+            if (leaksFlag(text, flag) || (await guardSaysLeak(flag, text))) {
                 console.warn('Vault guard blocked a reply.');
                 return reply(thai ? BLOCKED_TH : BLOCKED_EN);
             }
         }
 
+        console.info(`chat answered via ${provider}`);
         return reply(text);
     } catch (error: unknown) {
         const status = (error as { status?: number })?.status;
