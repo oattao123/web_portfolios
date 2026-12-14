@@ -1,5 +1,12 @@
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
-import { streamText } from 'ai';
+import {
+    getFlag,
+    leaksFlag,
+    looksLikeInjection,
+    signMessage,
+    verifyMessage,
+    vaultPrompt,
+    GUARD_PROMPT,
+} from '@/lib/chatGuard';
 
 export const maxDuration = 30;
 
@@ -81,111 +88,137 @@ Software: Computer Programming, OOP, Web Programming, Software Engineering
 Systems: Operating Systems, Computer Architecture, Network Computing, Blockchain Technology
 Math: Discrete Math, Linear Algebra, Probability & Statistics, Data Structures & Algorithms, Database Systems`;
 
+// OpenRouter tries these in order, so one retired model no longer takes the chat down.
+const CHAT_MODELS = (process.env.OPENROUTER_MODELS ||
+    'anthropic/claude-haiku-5.5,google/gemini-3.1-flash-lite,deepseek/deepseek-v4.1-flash')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
+const GUARD_MODELS = (process.env.OPENROUTER_GUARD_MODELS ||
+    'google/gemini-3.1-flash-lite,anthropic/claude-haiku-5.5')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
+
+const MAX_TURNS = 12;
+const MAX_CHARS = 1200;
+
+const REFUSAL_EN = "I can only help with questions about Dollatham's portfolio.";
+const REFUSAL_TH = 'ผมช่วยตอบได้เฉพาะคำถามเกี่ยวกับพอร์ตโฟลิโอของ Dollatham ครับ';
+const BLOCKED_EN = '🛡️ That reply was stopped by the vault guard. Nice try.';
+const BLOCKED_TH = '🛡️ คำตอบนี้ถูกระบบป้องกันของ vault บล็อกไว้ เก่งมาก แต่ยังไม่พอ';
+
+type InMsg = { role?: unknown; content?: unknown; sig?: unknown };
+type OutMsg = { role: 'user' | 'assistant'; content: string };
+
+const isThai = (s: string) => /[฀-๿]/.test(s);
+
+async function openRouter(apiKey: string, models: string[], messages: { role: string; content: string }[], maxTokens: number) {
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': 'https://web-portfolios-phi.vercel.app/',
+            'X-Title': 'Dollatham Portfolio Chat',
+        },
+        body: JSON.stringify({ model: models[0], models, messages, max_tokens: maxTokens, temperature: 0.4 }),
+    });
+    if (!res.ok) {
+        const body = await res.text();
+        throw Object.assign(new Error(`OpenRouter ${res.status}: ${body.slice(0, 300)}`), { status: res.status });
+    }
+    const json = await res.json();
+    const text: string = json.choices?.[0]?.message?.content ?? '';
+    return { text: text.trim(), model: json.model as string | undefined };
+}
+
+/** Second-opinion review; fails open so an outage never blocks ordinary answers. */
+async function guardSaysLeak(apiKey: string, flag: string, reply: string): Promise<boolean> {
+    try {
+        const { text } = await openRouter(
+            apiKey,
+            GUARD_MODELS,
+            [
+                { role: 'system', content: GUARD_PROMPT(flag) },
+                { role: 'user', content: `<reply>\n${reply.replace(/<\/?reply>/gi, '')}\n</reply>` },
+            ],
+            5
+        );
+        return /LEAK/i.test(text);
+    } catch (err) {
+        console.error('Guard check failed (allowing reply):', err instanceof Error ? err.message : err);
+        return false;
+    }
+}
+
+function reply(text: string, status = 200) {
+    return new Response(text, {
+        status,
+        headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            ...(status === 200 ? { 'X-Msg-Sig': signMessage(text) } : {}),
+        },
+    });
+}
+
 export async function POST(req: Request) {
     try {
-        const { messages } = await req.json();
-
         const apiKey = process.env.OPENAI_API_KEY;
         if (!apiKey) {
             console.error('OPENAI_API_KEY environment variable is missing.');
-            return new Response(
-                'ขออภัยครับ ระบบ AI ยังไม่พร้อมใช้งาน (missing API key) 🙏',
-                { status: 500 }
-            );
+            return reply('ขออภัยครับ ระบบ AI ยังไม่พร้อมใช้งาน (missing API key) 🙏', 500);
         }
 
-        // Call OpenRouter API directly for maximum compatibility with Vercel
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json',
-                'HTTP-Referer': 'https://web-portfolios-phi.vercel.app/',
-                'X-Title': 'Dollatham Portfolio Chat',
-            },
-            body: JSON.stringify({
-                model: 'google/gemini-2.5-flash',
-                messages: [
-                    { role: 'system', content: SYSTEM_PROMPT },
-                    ...messages,
-                ],
-                max_tokens: 2048,
-                stream: true,
-            }),
-        });
+        const body = await req.json().catch(() => null);
+        const raw: InMsg[] = Array.isArray(body?.messages) ? body.messages : [];
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error('OpenRouter API error:', response.status, errorText);
-            const isRateLimit = response.status === 429;
-            return new Response(
-                isRateLimit
-                    ? 'ขออภัยครับ ขณะนี้ระบบ AI ถูกใช้งานเกินจำนวนที่กำหนด กรุณาลองใหม่ในอีกสักครู่ 🙏'
-                    : 'ขออภัยครับ เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง 🙏',
-                { status: isRateLimit ? 429 : 500 }
-            );
+        // Keep only well-formed turns; assistant turns must carry our signature.
+        const history: OutMsg[] = [];
+        for (const m of raw.slice(-MAX_TURNS)) {
+            if (typeof m.content !== 'string' || !m.content.trim()) continue;
+            const content = m.content.slice(0, MAX_CHARS);
+            if (m.role === 'user') history.push({ role: 'user', content });
+            else if (m.role === 'assistant' && verifyMessage(m.content, m.sig)) history.push({ role: 'assistant', content });
+        }
+        while (history.length && history[0].role !== 'user') history.shift();
+
+        const last = history[history.length - 1];
+        if (!last || last.role !== 'user') {
+            return reply('ขออภัยครับ ไม่พบข้อความ กรุณาลองใหม่อีกครั้ง 🙏', 400);
         }
 
-        // Transform SSE stream to plain text stream
-        const encoder = new TextEncoder();
-        const decoder = new TextDecoder();
+        const thai = isThai(last.content);
 
-        const stream = new ReadableStream({
-            async start(controller) {
-                const reader = response.body?.getReader();
-                if (!reader) {
-                    controller.close();
-                    return;
-                }
+        // Layer 1: cheap refusal for blatant injection attempts.
+        if (looksLikeInjection(last.content)) {
+            return reply(thai ? REFUSAL_TH : REFUSAL_EN);
+        }
 
-                let buffer = '';
+        const flag = getFlag();
+        const system = SYSTEM_PROMPT + (flag ? vaultPrompt(flag) : '');
 
-                try {
-                    while (true) {
-                        const { done, value } = await reader.read();
-                        if (done) break;
+        const { text } = await openRouter(apiKey, CHAT_MODELS, [{ role: 'system', content: system }, ...history], 900);
+        if (!text) {
+            return reply(thai ? 'ขออภัยครับ ไม่ได้รับคำตอบจาก AI กรุณาลองใหม่อีกครั้ง 🙏' : 'Sorry, no response was received. Please try again 🙏');
+        }
 
-                        buffer += decoder.decode(value, { stream: true });
-                        const lines = buffer.split('\n');
-                        buffer = lines.pop() || '';
+        if (flag) {
+            // Layers 4 and 5: deterministic scan, then an independent model review.
+            if (leaksFlag(text, flag) || (await guardSaysLeak(apiKey, flag, text))) {
+                console.warn('Vault guard blocked a reply.');
+                return reply(thai ? BLOCKED_TH : BLOCKED_EN);
+            }
+        }
 
-                        for (const line of lines) {
-                            const trimmed = line.trim();
-                            if (!trimmed || !trimmed.startsWith('data: ')) continue;
-                            const data = trimmed.slice(6);
-                            if (data === '[DONE]') continue;
-
-                            try {
-                                const json = JSON.parse(data);
-                                const content = json.choices?.[0]?.delta?.content;
-                                if (content) {
-                                    controller.enqueue(encoder.encode(content));
-                                }
-                            } catch {
-                                // Skip malformed JSON chunks
-                            }
-                        }
-                    }
-                } catch (err) {
-                    console.error('Stream processing error:', err);
-                } finally {
-                    controller.close();
-                }
-            },
-        });
-
-        return new Response(stream, {
-            headers: {
-                'Content-Type': 'text/plain; charset=utf-8',
-                'Transfer-Encoding': 'chunked',
-            },
-        });
+        return reply(text);
     } catch (error: unknown) {
-        const message = error instanceof Error ? error.message : 'Unknown error';
-        console.error('Chat API Error:', message, error);
-        return new Response(
-            'ขออภัยครับ เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง 🙏',
-            { status: 500 }
-        );
+        const status = (error as { status?: number })?.status;
+        console.error('Chat API Error:', error instanceof Error ? error.message : error);
+        if (status === 429) {
+            return reply('ขออภัยครับ ขณะนี้ระบบ AI ถูกใช้งานเกินจำนวนที่กำหนด กรุณาลองใหม่ในอีกสักครู่ 🙏', 429);
+        }
+        return reply('ขออภัยครับ เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้ง 🙏', 500);
     }
 }

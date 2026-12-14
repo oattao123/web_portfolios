@@ -8,6 +8,7 @@ interface ChatMessage {
     id: string;
     role: 'user' | 'assistant';
     content: string;
+    sig?: string;
 }
 
 export default function ChatWidget() {
@@ -37,6 +38,14 @@ export default function ChatWidget() {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
 
+    // A hint for the curious: the assistant guards a secret.
+    useEffect(() => {
+        console.log(
+            '%c🚩 The portfolio assistant is guarding a secret flag (format DOLLA{...}). It will not give it up easily.',
+            'color:#d6b46c;font-family:monospace;font-size:12px'
+        );
+    }, []);
+
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         if (!input.trim() || isLoading) return;
@@ -57,7 +66,9 @@ export default function ChatWidget() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    messages: allMessages.map((m) => ({ role: m.role, content: m.content })),
+                    messages: allMessages
+                        .filter((m) => m.id !== 'welcome')
+                        .map((m) => ({ role: m.role, content: m.content, sig: m.sig })),
                 }),
             });
 
@@ -66,11 +77,12 @@ export default function ChatWidget() {
                 throw new Error(errorText || `Error ${res.status}`);
             }
 
+            const sig = res.headers.get('X-Msg-Sig') ?? undefined;
             const reader = res.body?.getReader();
             const decoder = new TextDecoder();
 
             const assistantId = (Date.now() + 1).toString();
-            setMessages((prev) => [...prev, { id: assistantId, role: 'assistant', content: '' }]);
+            setMessages((prev) => [...prev, { id: assistantId, role: 'assistant', content: '', sig }]);
 
             let fullContent = '';
             if (reader) {
@@ -146,7 +158,7 @@ export default function ChatWidget() {
                                 <div className="chat-header-avatar">AI</div>
                                 <div>
                                     <span className="chat-header-title">Dollatham AI</span>
-                                    <span className="chat-header-subtitle">Powered by Typhoon LLM</span>
+                                    <span className="chat-header-subtitle">Ask about my work</span>
                                 </div>
                             </div>
                             <button className="chat-close" onClick={() => setIsOpen(false)}>✕</button>
