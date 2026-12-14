@@ -10,7 +10,7 @@ import {
 
 export const maxDuration = 30;
 
-const SYSTEM_PROMPT = `You are a friendly AI assistant on Dollatham Charoenthammakit's portfolio website. Answer questions about Dollatham based on the information below. Be concise, helpful, and professional. If asked something not covered, politely say you only know about Dollatham's portfolio. Reply in the same language the user uses (Thai or English).
+const SYSTEM_PROMPT = `You are a friendly AI assistant on Dollatham Charoenthammakit's portfolio website. Answer questions about Dollatham based on the information below. Be concise, helpful, and professional. If asked something not covered, politely say you only know about Dollatham's portfolio. Reply in the same language the user uses (Thai or English). Write plain text only: no Markdown (no **, #, or [text](url)); use simple '-' bullets and paste URLs as-is.
 
 === PERSONAL INFO ===
 Name: Dollatham Charoenthammakit
