@@ -38,61 +38,51 @@ export default function Skills() {
         {
             titleKey: 'skills.cat.programming',
             icon: <FiCode />,
-            color: 'rgba(124, 58, 237, 0.2)',
             skills: ['Python', 'SQL', 'C++', 'Java', 'JavaScript', 'TypeScript', 'Dart', 'Swift'],
         },
         {
             titleKey: 'skills.cat.frontend',
             icon: <FiLayout />,
-            color: 'rgba(6, 182, 212, 0.2)',
             skills: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript'],
         },
         {
             titleKey: 'skills.cat.backend',
             icon: <FiServer />,
-            color: 'rgba(236, 72, 153, 0.2)',
             skills: ['Node.js', 'Express', 'Django', 'Flask', 'FastAPI', 'NestJS', 'REST API'],
         },
         {
             titleKey: 'skills.cat.mobile',
             icon: <FiSmartphone />,
-            color: 'rgba(16, 185, 129, 0.2)',
             skills: ['Flutter', 'React Native', 'Dart', 'Swift', 'iOS', 'Android'],
         },
         {
             titleKey: 'skills.cat.database',
             icon: <FiDatabase />,
-            color: 'rgba(245, 158, 11, 0.2)',
             skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'SQLite', 'Firebase', 'Supabase'],
         },
         {
             titleKey: 'skills.cat.ai',
             icon: <FiCpu />,
-            color: 'rgba(124, 58, 237, 0.2)',
             skills: ['PyTorch', 'TensorFlow', 'Hugging Face', 'OpenCV', 'LSTM/CNN', 'Transformers', 'RAG', 'LLM', 'LangChain'],
         },
         {
             titleKey: 'skills.cat.datascience',
             icon: <FiDatabase />,
-            color: 'rgba(245, 158, 11, 0.2)',
             skills: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'Matplotlib', 'Seaborn', 'Apache Spark', 'ETL'],
         },
         {
             titleKey: 'skills.cat.devops',
             icon: <FiTool />,
-            color: 'rgba(6, 182, 212, 0.2)',
             skills: ['Git', 'Docker', 'Kubernetes', 'GitHub Actions', 'CI/CD'],
         },
         {
             titleKey: 'skills.cat.os',
             icon: <FiMonitor />,
-            color: 'rgba(236, 72, 153, 0.2)',
             skills: ['Linux', 'Ubuntu', 'Kali Linux', 'Windows', 'macOS'],
         },
         {
             titleKey: 'skills.cat.cybersecurity',
             icon: <FiShield />,
-            color: 'rgba(16, 185, 129, 0.2)',
             skills: ['Wireshark', 'Nmap', 'Burp Suite', 'Metasploit', 'SQLMap', 'Nikto', 'Hashcat', 'Aircrack-ng', 'OSINT', 'Sherlock', 'Tor', 'Ghidra'],
         },
     ];
@@ -117,10 +107,7 @@ export default function Skills() {
                     {skillCategories.map((category) => (
                         <motion.div key={category.titleKey} className="skill-card" variants={item}>
                             <div className="skill-card-header">
-                                <div
-                                    className="skill-card-icon"
-                                    style={{ background: category.color }}
-                                >
+                                <div className="skill-card-icon">
                                     {category.icon}
                                 </div>
                                 <h3 className="skill-card-title">{t(category.titleKey)}</h3>

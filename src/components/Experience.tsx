@@ -3,6 +3,29 @@
 import SectionWrapper from './SectionWrapper';
 import { useLanguage } from '@/context/LanguageContext';
 
+const jobs = [
+    {
+        key: 'job0',
+        date: 'Nov 2026',
+        tags: ['AI Security', 'Prompt Injection', 'LLM Internals', 'CTF Design', 'Mentoring'],
+    },
+    {
+        key: 'job1',
+        date: '2025',
+        tags: ['AI Threat Detection', 'ML Security Analytics', 'Penetration Testing', 'Digital Forensics', 'LLM for Security', 'OSINT'],
+    },
+    {
+        key: 'job2',
+        date: '2024',
+        tags: ['AI Trading', 'Machine Learning', 'Financial Markets', 'Quantitative Analysis'],
+    },
+    {
+        key: 'job3',
+        date: '2023',
+        tags: ['Flutter', 'Dart', 'iOS', 'Android', 'AI Integration', 'REST API'],
+    },
+];
+
 export default function Experience() {
     const { t } = useLanguage();
 
@@ -12,68 +35,24 @@ export default function Experience() {
                 <h2 className="section-title">
                     {t('exp.title1')} <span className="gradient-text">{t('exp.title2')}</span>
                 </h2>
-                <p className="section-subtitle">
-                    {t('exp.subtitle')}
-                </p>
+                <p className="section-subtitle">{t('exp.subtitle')}</p>
 
                 <div className="timeline">
-                    <div className="timeline-item">
-                        <div className="timeline-dot" />
-                        <div className="timeline-date">2025</div>
-                        <div className="timeline-card">
-                            <h3 className="timeline-title">{t('exp.job1.title')}</h3>
-                            <p className="timeline-company">{t('exp.job1.company')}</p>
-                            <p className="timeline-description">
-                                {t('exp.job1.desc')}
-                            </p>
-                            <div className="timeline-tech">
-                                <span className="timeline-tech-tag">AI Threat Detection</span>
-                                <span className="timeline-tech-tag">ML Security Analytics</span>
-                                <span className="timeline-tech-tag">Penetration Testing</span>
-                                <span className="timeline-tech-tag">Digital Forensics</span>
-                                <span className="timeline-tech-tag">LLM for Security</span>
-                                <span className="timeline-tech-tag">OSINT</span>
+                    {jobs.map((job) => (
+                        <div key={job.key} className="timeline-item">
+                            <div className="timeline-date">{job.date}</div>
+                            <div className="timeline-card">
+                                <h3 className="timeline-title">{t(`exp.${job.key}.title`)}</h3>
+                                <p className="timeline-company">{t(`exp.${job.key}.company`)}</p>
+                                <p className="timeline-description">{t(`exp.${job.key}.desc`)}</p>
+                                <div className="timeline-tech">
+                                    {job.tags.map((tag) => (
+                                        <span key={tag} className="timeline-tech-tag">{tag}</span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                    <div className="timeline-item">
-                        <div className="timeline-dot" />
-                        <div className="timeline-date">2024</div>
-                        <div className="timeline-card">
-                            <h3 className="timeline-title">{t('exp.job2.title')}</h3>
-                            <p className="timeline-company">{t('exp.job2.company')}</p>
-                            <p className="timeline-description">
-                                {t('exp.job2.desc')}
-                            </p>
-                            <div className="timeline-tech">
-                                <span className="timeline-tech-tag">AI Trading</span>
-                                <span className="timeline-tech-tag">Machine Learning</span>
-                                <span className="timeline-tech-tag">Financial Markets</span>
-                                <span className="timeline-tech-tag">Quantitative Analysis</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="timeline-item">
-                        <div className="timeline-dot" />
-                        <div className="timeline-date">2023</div>
-                        <div className="timeline-card">
-                            <h3 className="timeline-title">{t('exp.job3.title')}</h3>
-                            <p className="timeline-company">{t('exp.job3.company')}</p>
-                            <p className="timeline-description">
-                                {t('exp.job3.desc')}
-                            </p>
-                            <div className="timeline-tech">
-                                <span className="timeline-tech-tag">Flutter</span>
-                                <span className="timeline-tech-tag">Dart</span>
-                                <span className="timeline-tech-tag">iOS</span>
-                                <span className="timeline-tech-tag">Android</span>
-                                <span className="timeline-tech-tag">AI Integration</span>
-                                <span className="timeline-tech-tag">REST API</span>
-                            </div>
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </SectionWrapper>

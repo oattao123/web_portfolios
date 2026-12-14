@@ -24,31 +24,23 @@ export default function InterestedPositions() {
     const positions = [
         {
             titleKey: 'pos.ai.title',
-            icon: '🤖',
             descKey: 'pos.ai.desc',
             highlights: ['LLM / RAG', 'Deep Learning', 'MLOps', 'Model Deployment'],
-            gradient: 'linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%)',
         },
         {
             titleKey: 'pos.cyber.title',
-            icon: '🛡️',
             descKey: 'pos.cyber.desc',
             highlights: ['AI Threat Detection', 'SIEM & SOAR', 'Malware Analysis', 'Penetration Testing'],
-            gradient: 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)',
         },
         {
             titleKey: 'pos.ds.title',
-            icon: '📊',
             descKey: 'pos.ds.desc',
             highlights: ['Statistical Modeling', 'Feature Engineering', 'Data Visualization', 'Predictive Analytics'],
-            gradient: 'linear-gradient(135deg, #10b981 0%, #3b82f6 100%)',
         },
         {
             titleKey: 'pos.de.title',
-            icon: '⚙️',
             descKey: 'pos.de.desc',
             highlights: ['ETL Pipelines', 'Data Warehousing', 'Apache Spark', 'Cloud Infrastructure'],
-            gradient: 'linear-gradient(135deg, #f59e0b 0%, #ec4899 100%)',
         },
     ];
 
@@ -69,13 +61,9 @@ export default function InterestedPositions() {
                     initial="hidden"
                     animate={inView ? 'visible' : 'hidden'}
                 >
-                    {positions.map((pos) => (
+                    {positions.map((pos, i) => (
                         <motion.div key={pos.titleKey} className="position-card" variants={cardAnim}>
-                            <div
-                                className="position-card-accent"
-                                style={{ background: pos.gradient }}
-                            />
-                            <div className="position-icon">{pos.icon}</div>
+                            <div className="position-icon">{String(i + 1).padStart(2, '0')}</div>
                             <h3 className="position-title">{t(pos.titleKey)}</h3>
                             <p className="position-description">{t(pos.descKey)}</p>
                             <div className="position-highlights">

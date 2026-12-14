@@ -11,12 +11,15 @@ Location: Bangkok, Thailand
 Email: dceriythrrmkic@gmail.com
 Phone: 064-553-6245
 GitHub: github.com/oattao123
+Facebook: facebook.com/oatandgiparang
+Instagram: instagram.com/luvf_l (@luvf_l)
 Status: Open to work
 
 === EDUCATION ===
 B.Sc. Applied Computer Science — King Mongkut's University of Technology Thonburi (KMUTT), 2022–Present, GPAX 3.18
 
 === WORK EXPERIENCE ===
+0. AI Security Challenge Designer & Mentor — TOYOTA CTF #5 (Nov 2026): co-designed the AI Cybersecurity challenges (tokenization, indirect prompt injection, logit decoding, training-data extraction) and coached competing teams.
 1. AI Cybersecurity Intern — Datafarm Co., Ltd. (2025): AI-driven threat detection, automated vulnerability scanning, security log anomaly detection, penetration testing, digital forensics, LLM-based OSINT.
 2. AI Trading Intern — Pi Securities Public Company Limited (2024): ML/DL for intelligent trading systems, financial market analysis, strategy optimization.
 3. Part-time Developer — Research Center of KMUTT (2023): Cross-platform Flutter app for AI-based vehicle damage assessment with insurance integration.
@@ -37,6 +40,14 @@ DevOps: Git, Docker, Kubernetes, GitHub Actions, CI/CD
 OS: Linux, Ubuntu, Kali Linux, Windows, macOS
 
 === KEY PROJECTS ===
+- LLM Prompt Injection & Jailbreak Analyzer (2026) — 4-layer OWASP LLM01 defense (TH/EN heuristics, encoding detection, lexical anomaly, Gemini LLM-as-Judge), FastAPI + Next.js dashboard, F1 = 1.00 on a 45-prompt benchmark in CI. Live: llm-prompt-injection-analyzer.vercel.app
+- Dhamma Sahāya (2026) — AI Tipitaka research assistant: RAG + Claude via OpenRouter, Pali word segmenter, ethics/crisis filter, JWT auth. Live: mahadhammarakkhita-chedi.vercel.app
+- TOYOTA CTF #5 AI Edition challenges (2026) — Flask CTF with 4 AI-security challenges.
+- LLM-Guided Genetic Programming (2026) — LLM performs mutation/crossover; far fewer generations and more readable code than traditional GP.
+- i-ai (2026) — multi-agent AI workspace: LiteLLM, Ollama, Gemini, Typhoon, RAG over code embeddings.
+- Hand Age Classifier (2026) — MediaPipe + MobileNetV2 child vs adult hand classification.
+- OilCheck (Mar 2026) — crowdsourced fuel availability site (oilcheck.site) built during Thailand's fuel shortage.
+- ResumeHub DevOps (2026) — Django + PostgreSQL + Redis + Caddy with Docker Compose and GitHub Actions.
 1. TrendReversal-AI (Capstone) — End-to-end ML system for financial market trend reversal prediction across 5 markets using LSTM, CNN, Transformer, HMM/GMM, NSGA-II, LLM+RAG.
 2. GitHub OSINT & Secret-Scanning Engine — High-throughput OSINT scanning 200 repos/min with LLaMA AI, Redis, ChromaDB, Docker.
 3. MongTa — Eye Disease Detection using YOLOv11 & Transformers.

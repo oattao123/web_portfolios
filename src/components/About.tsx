@@ -31,7 +31,7 @@ export default function About() {
                         </div>
                         <div className="about-stats">
                             <div className="about-stat">
-                                <div className="about-stat-number">15+</div>
+                                <div className="about-stat-number">25+</div>
                                 <div className="about-stat-label">{t('about.stat.projects')}</div>
                             </div>
                             <div className="about-stat">
@@ -43,7 +43,7 @@ export default function About() {
                                 <div className="about-stat-label">{t('about.stat.awards')}</div>
                             </div>
                             <div className="about-stat">
-                                <div className="about-stat-number">78</div>
+                                <div className="about-stat-number">80+</div>
                                 <div className="about-stat-label">{t('about.stat.repos')}</div>
                             </div>
                         </div>

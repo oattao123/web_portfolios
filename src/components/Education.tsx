@@ -11,14 +11,13 @@ export default function Education() {
         <SectionWrapper id="education" className="education">
             <div className="container">
                 <h2 className="section-title">
-                    <span className="gradient-text">{t('edu.title')}</span>
+                    {t('edu.title')}
                 </h2>
                 <p className="section-subtitle">
                     {t('edu.subtitle')}
                 </p>
 
                 <div className="education-card">
-                    <div className="education-icon">🎓</div>
                     <h3 className="education-university">
                         {t('edu.university')}
                     </h3>

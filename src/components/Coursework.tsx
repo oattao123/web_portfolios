@@ -24,9 +24,6 @@ export default function Coursework() {
     const courseCategories = [
         {
             categoryKey: 'cw.cat.ai',
-            icon: '🤖',
-            color: 'rgba(124, 58, 237, 0.15)',
-            borderColor: 'rgba(124, 58, 237, 0.3)',
             courses: [
                 'Artificial Intelligence and Machine Learning',
                 'Natural Language Processing and Generation',
@@ -37,9 +34,6 @@ export default function Coursework() {
         },
         {
             categoryKey: 'cw.cat.software',
-            icon: '💻',
-            color: 'rgba(6, 182, 212, 0.15)',
-            borderColor: 'rgba(6, 182, 212, 0.3)',
             courses: [
                 'Computer Programming',
                 'Object-Oriented Programming',
@@ -49,9 +43,6 @@ export default function Coursework() {
         },
         {
             categoryKey: 'cw.cat.systems',
-            icon: '🔧',
-            color: 'rgba(236, 72, 153, 0.15)',
-            borderColor: 'rgba(236, 72, 153, 0.3)',
             courses: [
                 'Operating Systems',
                 'Computer Architecture and Organization',
@@ -61,9 +52,6 @@ export default function Coursework() {
         },
         {
             categoryKey: 'cw.cat.math',
-            icon: '📐',
-            color: 'rgba(16, 185, 129, 0.15)',
-            borderColor: 'rgba(16, 185, 129, 0.3)',
             courses: [
                 'Discrete Mathematics',
                 'Linear Algebra for Computing',
@@ -94,19 +82,11 @@ export default function Coursework() {
                     {courseCategories.map((cat) => (
                         <motion.div key={cat.categoryKey} className="coursework-card" variants={cardAnim}>
                             <div className="coursework-card-header">
-                                <span className="coursework-icon">{cat.icon}</span>
                                 <h3 className="coursework-category">{t(cat.categoryKey)}</h3>
                             </div>
                             <ul className="coursework-list">
                                 {cat.courses.map((course) => (
-                                    <li
-                                        key={course}
-                                        className="coursework-item"
-                                        style={{
-                                            background: cat.color,
-                                            borderColor: cat.borderColor,
-                                        }}
-                                    >
+                                    <li key={course} className="coursework-item">
                                         {course}
                                     </li>
                                 ))}

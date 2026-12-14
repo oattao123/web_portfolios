@@ -35,7 +35,7 @@ export default function Publications() {
         <SectionWrapper id="publications" className="publications">
             <div className="container">
                 <h2 className="section-title">
-                    <span className="gradient-text">{t('pub.title')}</span>
+                    {t('pub.title')}
                 </h2>
                 <p className="section-subtitle">
                     {t('pub.subtitle')}
@@ -50,7 +50,7 @@ export default function Publications() {
                             initial="hidden"
                             animate={inView ? 'visible' : 'hidden'}
                         >
-                            <div className="publication-type-badge">📄 Conference Paper · IEEE</div>
+                            <div className="publication-type-badge">Conference Paper · IEEE</div>
                             <h3 className="publication-title">{pub.title}</h3>
                             <p className="publication-conference">{pub.conference}</p>
                             <p className="publication-authors">

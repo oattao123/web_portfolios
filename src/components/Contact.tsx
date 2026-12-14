@@ -1,7 +1,7 @@
 'use client';
 
 import SectionWrapper from './SectionWrapper';
-import { FiMail, FiPhone, FiGithub, FiMapPin } from 'react-icons/fi';
+import { FiMail, FiPhone, FiGithub, FiMapPin, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function Contact() {
@@ -49,6 +49,24 @@ export default function Contact() {
                             </div>
                         </a>
 
+                        <a href="https://www.facebook.com/oatandgiparang" target="_blank" rel="noopener noreferrer" className="contact-info-item">
+                            <div className="contact-icon">
+                                <FiFacebook />
+                            </div>
+                            <div>
+                                <p className="contact-label">Facebook</p>
+                                <p className="contact-value">facebook.com/oatandgiparang</p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/luvf_l/" target="_blank" rel="noopener noreferrer" className="contact-info-item">
+                            <div className="contact-icon">
+                                <FiInstagram />
+                            </div>
+                            <div>
+                                <p className="contact-label">Instagram</p>
+                                <p className="contact-value">@luvf_l</p>
+                            </div>
+                        </a>
                         <div className="contact-info-item">
                             <div className="contact-icon">
                                 <FiMapPin />

@@ -35,14 +35,32 @@ const translations: Record<string, Record<Language, string>> = {
     'nav.contact': { en: 'Contact', th: 'ติดต่อ' },
 
     // --- Hero ---
-    'hero.badge': { en: 'Open to work', th: 'พร้อมทำงาน' },
+    'hero.badge': {
+        en: 'Available for AI & AI-security roles',
+        th: 'พร้อมร่วมงานด้าน AI และ AI Security',
+    },
     'hero.greeting': { en: "Hi, I'm", th: 'สวัสดี, ผม' },
     'hero.title': { en: 'AI Engineer & Full-Stack Developer', th: 'วิศวกร AI & นักพัฒนา Full-Stack' },
     'hero.description': {
-        en: 'Passionate about building intelligent systems with Machine Learning, Deep Learning, and Computer Vision — from model development to production deployment.',
-        th: 'มีความหลงใหลในการสร้างระบบอัจฉริยะด้วย Machine Learning, Deep Learning และ Computer Vision — ตั้งแต่การพัฒนาโมเดลจนถึงการ Deploy ระบบจริง',
+        en: 'AI engineer and Applied Computer Science student at KMUTT. I work across the whole path — data, models, LLM applications and the security around them — and ship it as production software.',
+        th: 'วิศวกร AI และนักศึกษาวิทยาการคอมพิวเตอร์ประยุกต์ มจธ. ทำงานครบทั้งเส้นทาง ตั้งแต่ข้อมูล โมเดล แอปพลิเคชัน LLM ไปจนถึงความปลอดภัยของระบบ และส่งมอบเป็นซอฟต์แวร์ที่ใช้งานจริง',
     },
-    'hero.viewProjects': { en: 'View Projects', th: 'ดูโปรเจกต์' },
+    'hero.headline': {
+        en: 'I build AI systems that are useful, measurable and secure.',
+        th: 'ผมสร้างระบบ AI ที่ใช้งานได้จริง วัดผลได้ และปลอดภัย',
+    },
+    'hero.meta.base': { en: 'Based in', th: 'ที่อยู่' },
+    'hero.meta.baseValue': { en: 'Bangkok, Thailand', th: 'กรุงเทพฯ ประเทศไทย' },
+    'hero.meta.study': { en: 'Studying', th: 'การศึกษา' },
+    'hero.meta.studyValue': { en: 'B.Sc. Applied CS, KMUTT', th: 'วท.บ. วิทยาการคอมพิวเตอร์ประยุกต์ มจธ.' },
+    'hero.meta.latest': { en: 'Latest', th: 'ล่าสุด' },
+    'hero.meta.latestValue': { en: 'AI challenge designer, TOYOTA CTF #5', th: 'ผู้ออกแบบโจทย์ AI, TOYOTA CTF ครั้งที่ 5' },
+    'hero.meta.pub': { en: 'Published', th: 'ผลงานตีพิมพ์' },
+    'hero.meta.pubValue': { en: 'IEEE iSAI-NLP 2025', th: 'IEEE iSAI-NLP 2025' },
+    'hero.viewProjects': {
+        en: 'Selected work',
+        th: 'ดูผลงาน',
+    },
     'hero.getInTouch': { en: 'Get in Touch', th: 'ติดต่อ' },
     'hero.scroll': { en: 'Scroll', th: 'เลื่อนลง' },
 
@@ -50,8 +68,8 @@ const translations: Record<string, Record<Language, string>> = {
     'about.title1': { en: 'About', th: 'เกี่ยวกับ' },
     'about.title2': { en: 'Me', th: 'ตัวผม' },
     'about.subtitle': {
-        en: 'A dedicated AI Engineer with a passion for solving real-world problems',
-        th: 'วิศวกร AI ผู้มุ่งมั่นในการแก้ปัญหาในโลกจริง',
+        en: 'Background, focus and what I am working on now',
+        th: 'ประวัติ ความสนใจ และสิ่งที่กำลังทำอยู่',
     },
     'about.stat.projects': { en: 'Projects', th: 'โปรเจกต์' },
     'about.stat.languages': { en: 'Languages', th: 'ภาษา' },
@@ -62,8 +80,8 @@ const translations: Record<string, Record<Language, string>> = {
         th: 'ผมชื่อ <strong>ดลธรรม เจริญธรรมกิจ</strong> นักศึกษาวิทยาการคอมพิวเตอร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เชี่ยวชาญด้าน <strong>ปัญญาประดิษฐ์</strong>, <strong>Machine Learning</strong> และ <strong>การพัฒนา Full-Stack</strong>',
     },
     'about.bio2': {
-        en: 'My journey spans from developing AI-powered eye disease detection systems using YOLOv11 and Transformers, to building trading bots with Hidden Markov Models, and transforming satellite imagery using GANs. I love bridging the gap between cutting-edge AI research and practical applications.',
-        th: 'เส้นทางของผมครอบคลุมตั้งแต่การพัฒนาระบบตรวจจับโรคตาด้วย AI โดยใช้ YOLOv11 และ Transformers, สร้าง Trading Bot ด้วย Hidden Markov Models ไปจนถึงการแปลงภาพถ่ายดาวเทียมด้วย GANs ผมชอบเชื่อมโยงระหว่างงานวิจัย AI ล้ำสมัยกับการประยุกต์ใช้จริง',
+        en: 'Recently my focus has been AI security: a four-layer prompt-injection defense for LLM apps, AI challenges I co-designed for TOYOTA CTF #5, and RAG applications in production. Earlier work includes eye-disease detection with YOLOv11, SAR-to-multispectral satellite translation published at IEEE iSAI-NLP 2025, and machine-learning trading systems.',
+        th: 'ช่วงหลังผมโฟกัสด้าน AI Security เช่น ระบบป้องกัน Prompt Injection 4 ชั้นสำหรับแอป LLM, โจทย์ AI ที่ร่วมออกแบบให้ TOYOTA CTF ครั้งที่ 5 และแอป RAG ที่ใช้งานจริง ก่อนหน้านั้นมีงานตรวจจับโรคตาด้วย YOLOv11, การแปลงภาพดาวเทียม SAR เป็น Multispectral ที่ตีพิมพ์ใน IEEE iSAI-NLP 2025 และระบบเทรดด้วย Machine Learning',
     },
     'about.bio3': {
         en: 'With experience in both frontend and backend development, I bring a complete perspective to every project — from data engineering and model training to deploying production-ready applications.',
@@ -74,8 +92,8 @@ const translations: Record<string, Record<Language, string>> = {
     'skills.title1': { en: 'Technical', th: 'ทักษะ' },
     'skills.title2': { en: 'Skills', th: 'ด้านเทคนิค' },
     'skills.subtitle': {
-        en: 'Technologies and tools I work with to build intelligent, scalable solutions',
-        th: 'เทคโนโลยีและเครื่องมือที่ผมใช้สร้างโซลูชันอัจฉริยะ',
+        en: 'The languages, frameworks and tools I use day to day',
+        th: 'ภาษา เฟรมเวิร์ก และเครื่องมือที่ใช้ทำงานเป็นประจำ',
     },
     'skills.cat.programming': { en: 'Programming Languages', th: 'ภาษาโปรแกรม' },
     'skills.cat.frontend': { en: 'Frontend Development', th: 'พัฒนา Frontend' },
@@ -92,8 +110,14 @@ const translations: Record<string, Record<Language, string>> = {
     'exp.title1': { en: 'Work', th: 'ประสบการณ์' },
     'exp.title2': { en: 'Experience', th: 'การทำงาน' },
     'exp.subtitle': {
-        en: 'Professional experience in development and AI research',
-        th: 'ประสบการณ์การทำงานด้านการพัฒนาและวิจัย AI',
+        en: 'Industry, research and community roles',
+        th: 'บทบาทในภาคอุตสาหกรรม งานวิจัย และชุมชน',
+    },
+    'exp.job0.title': { en: 'AI Security Challenge Designer & Mentor', th: 'ผู้ร่วมออกแบบโจทย์ AI Security และพี่เลี้ยง' },
+    'exp.job0.company': { en: 'TOYOTA CTF #5 — Learning Cybersecurity by Playing', th: 'TOYOTA CTF ครั้งที่ 5 — Learning Cybersecurity by Playing' },
+    'exp.job0.desc': {
+        en: 'Invited to co-design the AI Cybersecurity challenges for the 5th TOYOTA CTF (21 Nov 2026). Built challenges around tokenization, indirect prompt injection, logit decoding and training-data extraction, and coached competing teams on how to approach and reason through them during the event.',
+        th: 'ได้รับเชิญให้ร่วมออกแบบโจทย์ด้าน AI Cybersecurity ในงาน TOYOTA CTF ครั้งที่ 5 (21 พ.ย. 2026) สร้างโจทย์เกี่ยวกับ Tokenization, Indirect Prompt Injection, การ Decode จาก Logits และ Training-data Extraction และให้คำแนะนำแนวทางการคิดและแก้โจทย์แก่ทีมผู้เข้าแข่งขันระหว่างงาน',
     },
     'exp.job1.title': { en: 'AI Cybersecurity Intern', th: 'นักศึกษาฝึกงาน AI Cybersecurity' },
     'exp.job1.company': { en: 'Datafarm Co., Ltd.', th: 'บริษัท Datafarm จำกัด' },
@@ -143,11 +167,17 @@ const translations: Record<string, Record<Language, string>> = {
     },
 
     // --- Projects ---
-    'proj.title1': { en: 'Academic', th: 'โปรเจกต์' },
-    'proj.title2': { en: 'Projects', th: 'ในการศึกษา' },
+    'proj.title1': {
+        en: 'Selected',
+        th: 'ผลงาน',
+    },
+    'proj.title2': {
+        en: 'Work',
+        th: 'ที่คัดสรร',
+    },
     'proj.subtitle': {
-        en: 'AI, machine learning, and full-stack projects built during my studies',
-        th: 'โปรเจกต์ AI, Machine Learning และ Full-Stack ที่สร้างระหว่างเรียน',
+        en: 'AI, security and full-stack systems — from research prototypes to products people use.',
+        th: 'ระบบ AI, Security และ Full-Stack ตั้งแต่ต้นแบบงานวิจัยไปจนถึงผลิตภัณฑ์ที่มีคนใช้งานจริง',
     },
     'proj.filter.all': { en: 'All', th: 'ทั้งหมด' },
     'proj.filter.ai': { en: 'AI', th: 'AI' },
@@ -224,7 +254,43 @@ const translations: Record<string, Record<Language, string>> = {
         th: 'แอป React Native (Expo) สำหรับจัดการคิวเล่นบาสเกตบอล มีระบบเพิ่มทีม, หมุนเวียนเกมอัตโนมัติ, แสดงคิวแบบ Real-time และ UI ภาษาไทย สร้างด้วย Expo SDK 54, React 19 และ Deploy บน Vercel',
     },
 
-    'proj.viewCode': { en: 'View Code', th: 'ดูโค้ด' },
+    'proj.promptguard.desc': {
+        en: 'A hybrid defense system for OWASP LLM01 (Prompt Injection). Four independent detection layers — bilingual TH/EN heuristic rules, encoding detection (Base64, leetspeak, zero-width/bidi characters), lexical anomaly checks and an optional Gemini LLM-as-Judge — behind a rate-limited FastAPI service with SQLite logging. Ships a Next.js live dashboard, 23 pytest cases and a labelled 45-prompt benchmark (F1 = 1.00) enforced in CI.',
+        th: 'ระบบป้องกันแบบไฮบริดสำหรับ OWASP LLM01 (Prompt Injection) ตรวจจับ 4 ชั้นที่ทำงานแยกกัน ได้แก่ กฎ Heuristic สองภาษาไทย/อังกฤษ, ตรวจการเข้ารหัส (Base64, Leetspeak, Zero-width/Bidi), ตรวจความผิดปกติเชิงคำศัพท์ และ LLM-as-Judge ด้วย Gemini บน FastAPI ที่มี Rate Limit และบันทึก SQLite พร้อม Dashboard ด้วย Next.js, เทสต์ 23 เคส และ Benchmark 45 ตัวอย่าง (F1 = 1.00) ที่บังคับใช้ใน CI',
+    },
+    'proj.dhamma.desc': {
+        en: 'A bilingual AI chatbot for Theravāda Buddhist study. A RAG pipeline grounds Claude answers in a Tipitaka knowledge base, a rule-based Pali word segmenter decomposes sandhi/compounds for retrieval, and an ethics layer filters requests, detects crisis messages (with the 1323 mental-health hotline) and enforces seven grounding rules. Includes account sign-up, JWT sessions in httpOnly cookies and saved conversation history.',
+        th: 'แชทบอท AI สองภาษาสำหรับค้นคว้าพระไตรปิฎกและหลักธรรมเถรวาท ใช้ RAG ดึงความรู้จากฐานข้อมูลพระไตรปิฎกก่อนให้ Claude ตอบ มีระบบตัดคำบาลีแบบ Rule-based (สนธิ/สมาส) และชั้นกรองจริยธรรมที่ตรวจจับสถานการณ์วิกฤตพร้อมแนะนำสายด่วน 1323 รองรับการสมัครสมาชิก, JWT ใน httpOnly Cookie และบันทึกประวัติสนทนา',
+    },
+    'proj.toyotactf.desc': {
+        en: 'Co-designed the AI Cybersecurity track for the 5th TOYOTA CTF and mentored competitors on solving approaches. Each challenge pairs a real LLM concept with another discipline — byte-level BPE tokenization, indirect prompt injection against a server-side bot, greedy decoding from raw logits, and training-data extraction — with server-side flag verification on a Flask app deployed to Vercel.',
+        th: 'ร่วมออกแบบโจทย์สาย AI Cybersecurity ในงาน TOYOTA CTF ครั้งที่ 5 และแนะแนวทางการแก้โจทย์ให้ผู้เข้าแข่งขัน โจทย์แต่ละข้อผสมแนวคิด LLM จริงกับศาสตร์อื่น เช่น BPE Tokenization, Indirect Prompt Injection กับบอทฝั่งเซิร์ฟเวอร์, Greedy Decoding จาก Logits และ Training-data Extraction ตรวจ Flag ฝั่งเซิร์ฟเวอร์ด้วย Flask บน Vercel',
+    },
+    'proj.llmgp.desc': {
+        en: 'A genetic-programming engine whose mutation, crossover, seeding and critique operators are performed by an LLM instead of random AST edits. Benchmarked against traditional GP on symbolic regression: valid programs rose from roughly 2/10 to 9/10 and a clean solution emerged in about 15 generations rather than thousands, at a higher cost per generation. Runs from a CLI or a live web dashboard.',
+        th: 'Engine Genetic Programming ที่ให้ LLM ทำหน้าที่ Mutation, Crossover, Seeding และ Critique แทนการสุ่มแก้ AST เปรียบเทียบกับ GP แบบดั้งเดิมบนโจทย์ Symbolic Regression พบว่าโค้ดที่ใช้งานได้เพิ่มจากราว 2/10 เป็น 9/10 และได้คำตอบที่อ่านง่ายในราว 15 Generations แลกกับต้นทุนต่อรอบที่สูงขึ้น ใช้งานได้ทั้ง CLI และ Web Dashboard',
+    },
+    'proj.iai.desc': {
+        en: 'A single web workspace for running and comparing AI agents and models. Node.js/Express and FastAPI backends route chats through LiteLLM to Gemini, Typhoon, ThaiLLM or local Ollama models (Llama 3.1, Phi-3), manage agent CLI configs, stream agent terminals via node-pty and xterm.js, and add a hand-built RAG layer over project code embeddings stored in SQLite.',
+        th: 'เว็บ Workspace เดียวสำหรับควบคุมและทดลอง AI Agent หลายตัว Backend ทั้ง Express และ FastAPI ส่งต่อแชทผ่าน LiteLLM ไปยัง Gemini, Typhoon, ThaiLLM หรือโมเดล Local บน Ollama (Llama 3.1, Phi-3) จัดการ Config ของ Agent CLI, เปิด Terminal ของ Agent ผ่าน node-pty และ xterm.js และมี RAG ที่เขียนเองบน Code Embeddings ใน SQLite',
+    },
+    'proj.handage.desc': {
+        en: 'Binary classifier that distinguishes child and adult hands. MediaPipe Hands localises 21 landmarks, then a MobileNetV2 transfer-learning head classifies the crop. The pipeline covers webcam data collection, training, evaluation (confusion matrix, ROC and PR curves, misclassified samples) and real-time prediction, all reproducible with a single uv command.',
+        th: 'โมเดลจำแนกมือเด็กและมือผู้ใหญ่ ใช้ MediaPipe Hands หาจุด 21 Landmarks แล้วจำแนกด้วย MobileNetV2 แบบ Transfer Learning ครอบคลุมทั้งการเก็บข้อมูลผ่าน Webcam, เทรน, ประเมินผล (Confusion Matrix, ROC, PR Curve) และทำนายแบบ Real-time รันได้ด้วยคำสั่ง uv คำสั่งเดียว',
+    },
+    'proj.oilcheck.desc': {
+        en: 'Built during Thailand’s 2026 fuel shortage so drivers could stop hunting for open stations. Anyone can search stations nationwide, see nearby pumps and report in one tap whether fuel is available or sold out, turning scattered word-of-mouth into a shared, up-to-date map. Free and ad-free.',
+        th: 'สร้างขึ้นช่วงวิกฤตน้ำมันปี 2026 เพื่อให้ผู้ขับขี่ไม่ต้องขับวนหาปั๊ม ค้นหาปั๊มน้ำมันทั่วไทย ดูปั๊มใกล้ตัว และกดรายงานได้ในคลิกเดียวว่ามีน้ำมันหรือหมด เปลี่ยนข้อมูลปากต่อปากให้เป็นศูนย์กลางที่ทุกคนช่วยกันอัปเดต ไม่มีโฆษณาและไม่เก็บเงิน',
+    },
+    'proj.devop.desc': {
+        en: 'Production-style deployment of a Django résumé platform with Docker Compose: three Gunicorn backend replicas, PostgreSQL and Redis, a build container that compiles the frontend into a shared volume, and Caddy as reverse proxy and static file server, with a GitHub Actions pipeline.',
+        th: 'Deploy แพลตฟอร์ม Résumé ที่สร้างด้วย Django แบบ Production ด้วย Docker Compose: Backend Gunicorn 3 Replicas, PostgreSQL และ Redis, Container สำหรับ Build Frontend ลง Shared Volume และ Caddy เป็น Reverse Proxy/Static Server พร้อม Pipeline บน GitHub Actions',
+    },
+    'proj.more': { en: 'More work', th: 'ผลงานอื่น ๆ' },
+    'proj.showAll': { en: 'Show all projects', th: 'ดูโปรเจกต์ทั้งหมด' },
+    'proj.showLess': { en: 'Show fewer', th: 'แสดงน้อยลง' },
+    'proj.viewLive': { en: 'Live site', th: 'เปิดเว็บไซต์' },
+    'proj.viewCode': { en: 'Source', th: 'ซอร์สโค้ด' },
 
     // --- Publications ---
     'pub.title': { en: 'Publications', th: 'ผลงานตีพิมพ์' },
@@ -271,11 +337,17 @@ const translations: Record<string, Record<Language, string>> = {
     },
 
     // --- Contact ---
-    'contact.title1': { en: 'Get in', th: 'ติดต่อ' },
-    'contact.title2': { en: 'Touch', th: 'ผม' },
+    'contact.title1': {
+        en: 'Let’s',
+        th: 'ติดต่อ',
+    },
+    'contact.title2': {
+        en: 'talk',
+        th: 'ผม',
+    },
     'contact.subtitle': {
-        en: "Have a project in mind or want to collaborate? Let's connect!",
-        th: 'มีโปรเจกต์ในใจหรืออยากร่วมงานกัน? มาคุยกันเลย!',
+        en: 'Open to AI engineering and AI-security roles, internships and collaborations. Email is the fastest way to reach me.',
+        th: 'เปิดรับตำแหน่งงานด้าน AI และ AI Security ฝึกงาน และความร่วมมือ ติดต่อทางอีเมลได้เร็วที่สุด',
     },
     'contact.email': { en: 'Email', th: 'อีเมล' },
     'contact.phone': { en: 'Phone', th: 'โทรศัพท์' },
