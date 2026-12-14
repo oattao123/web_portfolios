@@ -157,7 +157,7 @@ export default function ChatWidget() {
                             <div className="chat-header-info">
                                 <div className="chat-header-avatar">AI</div>
                                 <div>
-                                    <span className="chat-header-title">Dollatham AI</span>
+                                    <span className="chat-header-title">Chayakrit AI</span>
                                     <span className="chat-header-subtitle">Ask about my work</span>
                                 </div>
                             </div>

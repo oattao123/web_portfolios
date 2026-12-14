@@ -3,9 +3,9 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
-  title: "Dollatham Charoenthammakit | AI Engineer & Full-Stack Developer",
+  title: "Chayakrit Charoenthammakit | AI Engineer & Full-Stack Developer",
   description:
-    "Portfolio of Dollatham Charoenthammakit — AI Engineer specializing in Machine Learning, Deep Learning, Computer Vision, and Full-Stack Development. KMUTT Applied Computer Science student.",
+    "Portfolio of Chayakrit Charoenthammakit — AI Engineer specializing in Machine Learning, Deep Learning, Computer Vision, and Full-Stack Development. KMUTT Applied Computer Science student.",
   keywords: [
     "AI Engineer",
     "Machine Learning",
@@ -14,9 +14,12 @@ export const metadata: Metadata = {
     "Computer Vision",
     "KMUTT",
     "Portfolio",
+    "Chayakrit Charoenthammakit",
+    "ชยกฤต เจริญธรรมกิจ",
+    "Dollatham Charoenthammakit",
   ],
   openGraph: {
-    title: "Dollatham Charoenthammakit | AI Engineer",
+    title: "Chayakrit Charoenthammakit | AI Engineer",
     description:
       "AI Engineer & Full-Stack Developer portfolio — Machine Learning, Computer Vision, and production-ready applications.",
     type: "website",

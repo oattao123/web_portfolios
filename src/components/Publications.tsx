@@ -14,7 +14,7 @@ const publications = [
         link: 'https://www.researchgate.net/publication/399697892',
         date: 'November 2025',
         authors: [
-            { name: 'Dollatham Charoenthammakit', highlight: true },
+            { name: 'Dollatham Charoenthammakit', highlight: true, note: 'now Chayakrit Charoenthammakit' },
             { name: 'Thittaporn Ganokratanaa', highlight: false },
             { name: 'Mahasak Ketcham', highlight: false },
             { name: 'Pariwate Varnakovida', highlight: false },
@@ -57,7 +57,10 @@ export default function Publications() {
                                 {pub.authors.map((a, i) => (
                                     <span key={a.name}>
                                         {a.highlight ? (
-                                            <strong className="publication-author-highlight">{a.name}</strong>
+                                            <>
+                                                <strong className="publication-author-highlight">{a.name}</strong>
+                                                {'note' in a && a.note ? ` (${a.note})` : ''}
+                                            </>
                                         ) : (
                                             a.name
                                         )}

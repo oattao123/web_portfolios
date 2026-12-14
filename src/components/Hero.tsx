@@ -30,7 +30,7 @@ export default function Hero() {
                 </motion.div>
 
                 <motion.p className="hero-title" {...fade(0.12)}>
-                    Dollatham Charoenthammakit — {t('hero.title')}
+                    Chayakrit Charoenthammakit — {t('hero.title')}
                 </motion.p>
 
                 <motion.h1 className="hero-name" {...fade(0.2)}>
@@ -45,7 +45,7 @@ export default function Hero() {
                     <a href="#projects" className="btn-primary">
                         {t('hero.viewProjects')} <FiArrowRight />
                     </a>
-                    <a href="/Dollatham_CV.pdf" download className="btn-secondary">
+                    <a href="/Chayakrit_CV.pdf" download className="btn-secondary">
                         <FiDownload /> CV
                     </a>
                     <a

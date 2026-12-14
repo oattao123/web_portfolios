@@ -168,7 +168,7 @@ async function viaOpenRouter(models: string[], messages: Msg[], maxTokens: numbe
         OPENROUTER_URL,
         key,
         { model: models[0], models, messages, max_tokens: maxTokens, temperature },
-        { 'HTTP-Referer': 'https://web-portfolios-phi.vercel.app/', 'X-Title': 'Dollatham Portfolio Chat' },
+        { 'HTTP-Referer': 'https://web-portfolios-phi.vercel.app/', 'X-Title': 'Chayakrit Portfolio Chat' },
         25_000,
         cancel
     );

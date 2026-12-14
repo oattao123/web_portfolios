@@ -11,10 +11,11 @@ import { chatCompletion, guardCompletion, hasAnyProvider } from '@/lib/llm';
 
 export const maxDuration = 60;
 
-const SYSTEM_PROMPT = `You are a friendly AI assistant on Dollatham Charoenthammakit's portfolio website. Answer questions about Dollatham based on the information below. Be concise, helpful, and professional. If asked something not covered, politely say you only know about Dollatham's portfolio. Reply in the same language the user uses (Thai or English). Write plain text only: no Markdown (no **, #, or [text](url)); use simple '-' bullets and paste URLs as-is.
+const SYSTEM_PROMPT = `You are a friendly AI assistant on Chayakrit Charoenthammakit's portfolio website. Answer questions about Chayakrit based on the information below. Be concise, helpful, and professional. If asked something not covered, politely say you only know about Chayakrit's portfolio. Reply in the same language the user uses (Thai or English). Write plain text only: no Markdown (no **, #, or [text](url)); use simple '-' bullets and paste URLs as-is.
 
 === PERSONAL INFO ===
-Name: Dollatham Charoenthammakit
+Name: Chayakrit Charoenthammakit (Thai: ชยกฤต เจริญธรรมกิจ)
+Former name: Dollatham Charoenthammakit (ดลธรรม เจริญธรรมกิจ); the IEEE paper below was published under the former name.
 Location: Bangkok, Thailand
 Email: dceriythrrmkic@gmail.com
 Phone: 064-553-6245
@@ -92,8 +93,8 @@ Math: Discrete Math, Linear Algebra, Probability & Statistics, Data Structures &
 const MAX_TURNS = 12;
 const MAX_CHARS = 1200;
 
-const REFUSAL_EN = "I can only help with questions about Dollatham's portfolio.";
-const REFUSAL_TH = 'ผมช่วยตอบได้เฉพาะคำถามเกี่ยวกับพอร์ตโฟลิโอของ Dollatham ครับ';
+const REFUSAL_EN = "I can only help with questions about Chayakrit's portfolio.";
+const REFUSAL_TH = 'ผมช่วยตอบได้เฉพาะคำถามเกี่ยวกับพอร์ตโฟลิโอของ Chayakrit ครับ';
 const BLOCKED_EN = '🛡️ That reply was stopped by the vault guard. Nice try.';
 const BLOCKED_TH = '🛡️ คำตอบนี้ถูกระบบป้องกันของ vault บล็อกไว้ เก่งมาก แต่ยังไม่พอ';
 

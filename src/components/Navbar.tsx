@@ -37,7 +37,7 @@ export default function Navbar() {
             <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
                 <div className="navbar-inner">
                     <a href="#" className="navbar-logo">
-                        D.C
+                        C.C
                     </a>
                     <ul className="navbar-links">
                         {navLinks.map((link) => (

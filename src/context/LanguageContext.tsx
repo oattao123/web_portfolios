@@ -76,8 +76,8 @@ const translations: Record<string, Record<Language, string>> = {
     'about.stat.awards': { en: 'Awards', th: 'รางวัล' },
     'about.stat.repos': { en: 'GitHub Repos', th: 'GitHub Repos' },
     'about.bio1': {
-        en: "I'm <strong>Dollatham Charoenthammakit</strong>, a Computer Science student at King Mongkut's University of Technology Thonburi (KMUTT) with a strong focus on <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and <strong>Full-Stack Development</strong>.",
-        th: 'ผมชื่อ <strong>ดลธรรม เจริญธรรมกิจ</strong> นักศึกษาวิทยาการคอมพิวเตอร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เชี่ยวชาญด้าน <strong>ปัญญาประดิษฐ์</strong>, <strong>Machine Learning</strong> และ <strong>การพัฒนา Full-Stack</strong>',
+        en: "I'm <strong>Chayakrit Charoenthammakit</strong>, a Computer Science student at King Mongkut's University of Technology Thonburi (KMUTT) with a strong focus on <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and <strong>Full-Stack Development</strong>.",
+        th: 'ผมชื่อ <strong>ชยกฤต เจริญธรรมกิจ</strong> นักศึกษาวิทยาการคอมพิวเตอร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เชี่ยวชาญด้าน <strong>ปัญญาประดิษฐ์</strong>, <strong>Machine Learning</strong> และ <strong>การพัฒนา Full-Stack</strong>',
     },
     'about.bio2': {
         en: 'Recently my focus has been AI security: a four-layer prompt-injection defense for LLM apps, AI challenges I co-designed for TOYOTA CTF #5, and RAG applications in production. Earlier work includes eye-disease detection with YOLOv11, SAR-to-multispectral satellite translation published at IEEE iSAI-NLP 2025, and machine-learning trading systems.',
@@ -360,18 +360,18 @@ const translations: Record<string, Record<Language, string>> = {
 
     // --- Footer ---
     'footer.copyright': {
-        en: `© ${new Date().getFullYear()} Dollatham Charoenthammakit.`,
-        th: `© ${new Date().getFullYear()} ดลธรรม เจริญธรรมกิจ`,
+        en: `© ${new Date().getFullYear()} Chayakrit Charoenthammakit.`,
+        th: `© ${new Date().getFullYear()} ชยกฤต เจริญธรรมกิจ`,
     },
 
     // --- Chat Widget ---
     'chat.welcome': {
-        en: "Hi! 👋 I'm Dollatham's AI Assistant. Feel free to ask me about his experience, skills, projects, and more!",
-        th: 'สวัสดีครับ! 👋 ผมเป็น AI Assistant ของ Dollatham ยินดีตอบคำถามเกี่ยวกับประสบการณ์ ทักษะ โปรเจกต์ และข้อมูลอื่นๆ ครับ',
+        en: "Hi! 👋 I'm Chayakrit's AI Assistant. Feel free to ask me about his experience, skills, projects, and more!",
+        th: 'สวัสดีครับ! 👋 ผมเป็น AI Assistant ของ Chayakrit ยินดีตอบคำถามเกี่ยวกับประสบการณ์ ทักษะ โปรเจกต์ และข้อมูลอื่นๆ ครับ',
     },
     'chat.placeholder': {
-        en: 'Ask anything about Dollatham...',
-        th: 'ถามอะไรก็ได้เกี่ยวกับ Dollatham...',
+        en: 'Ask anything about Chayakrit...',
+        th: 'ถามอะไรก็ได้เกี่ยวกับ Chayakrit...',
     },
     'chat.error.quota': {
         en: "Sorry, the AI system has exceeded its usage limit. Please try again in 1-2 minutes 🙏",

@@ -23,7 +23,7 @@ export default function About() {
                         <div className="about-image-container">
                             <Image
                                 src="/images/image.png"
-                                alt="Dollatham Charoenthammakit"
+                                alt="Chayakrit Charoenthammakit"
                                 fill
                                 className="about-profile-img"
                                 sizes="(max-width: 768px) 100vw, 400px"
